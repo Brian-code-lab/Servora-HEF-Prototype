@@ -1,51 +1,31 @@
-# Servora HEF application prototype
+# Servora student application prototype
 
-Open `hef-student-prototype.html` directly in a modern browser or visit the [published prototype](https://brian-code-lab.github.io/Servora-HEF-Prototype/). It is one offline-capable HTML file: no build step, external code, fonts, images, or network calls are needed. The existing Servora homepage and legacy GitHub Pages setup are unchanged.
+This is a fictional, user-facing concept for a student application journey. Open [`index.html`](index.html) directly in a modern browser or visit the [published prototype](https://brian-code-lab.github.io/Servora-HEF-Prototype/). It is one self-contained HTML file with inline CSS and JavaScript; there is no build step, external asset, library, or network request.
 
-## Try the prototype
+## What the journey shows
 
-Use fictional details only. The collapsed **For testers, not part of the design** panel can set a five-second activation expiry, fail the first upload or submission, simulate offline mode, trigger the inactivity warning, clear saved state, and download the event log. The log contains only screen/event names, timestamps, and elapsed time—not form values, contact details, filenames, or passwords.
+1. Sign in with a fictional email address.
+2. View an applicant home with draft status, progress, next task, and a complete checklist.
+3. Complete six guided sections: Your details, Contact, Academic details, Household, What to prepare, and Review and submit. Academic details is step 3 of 6.
+4. Move between sections, save and exit, edit answers from review, and see a simulated submission confirmation and status.
+5. Open help to find the `[HELP PHONE]` and `[HELP EMAIL]` placeholders.
 
-The email link, file transfer, network retry, submission, review and status updates are simulations. The browser stores application answers in local storage when available; the password and actual file contents are never stored. If local storage is unavailable, the page continues in memory and warns that progress will not survive closing the tab.
+Use fictional information only. Do not enter real passwords, identity details, contact details, financial/payment information, or other personal data.
 
-**Assumptions:** The four application sections, fields, county list, document examples, and all service language are illustrative for a first-time undergraduate applicant in Kenya. Confirm every field and requirement against the current official application before any real use. The contact route is intentionally shown as `[HELP PHONE]` and `[HELP EMAIL]`. This is not an official HEF, HELB, or government service.
+## What is simulated
 
-## Manual test checklist
+Sign-in, draft saving, submission, application reference, review, and status are local demonstrations; nothing is sent to HELB, a government service, or any other organisation. Draft answers are stored in this browser's local storage when available. If storage is unavailable, the page warns that the draft lasts only until the tab closes. When offline, “Check connection” reads the browser's connection status without making a network request. No password or file bytes are requested or stored, and the preparation checklist does not upload documents. The fictional-data and non-affiliation notice remains visible on every screen.
 
-- [ ] Create an account with fictional email and an 8+ character demo password; verify invalid input is explained beside the field and focus moves to the first error.
-- [ ] Activate the simulated link and complete all four steps; go back, review every entry, edit one planted mistake, consent, submit, and confirm the reference and next action.
-- [ ] Turn on **Make activation link expire**, create an account, wait five seconds, resend, and activate without registering again.
-- [ ] Turn on **Make the first upload fail**, select a small PDF/JPG/PNG, retry, and continue; try an unsupported file and a file over 2 MB.
-- [ ] Turn on **Make the first submit fail**, submit once, check the saved recovery screen, retry, and confirm submission.
-- [ ] Turn on offline mode, verify the persistent message and saved work, refresh, then retry the connection.
-- [ ] Trigger the timeout warning; choose **Stay signed in**, then trigger it again and sign out. Verify saved work remains and the shared-phone reminder appears.
-- [ ] Refresh during application steps and verify answers and the last screen resume; restart only when ready to clear them.
-- [ ] Use keyboard only (Tab, Shift+Tab, Enter, Space, Escape); verify heading focus on screen changes, visible focus, labels, dialog focus, and first-error focus.
-- [ ] Check 320 px, 360 px, and desktop widths; zoom text to 200% and verify nothing clips or requires horizontal scrolling.
-- [ ] If browser tooling is available, check contrast and the console; repeat with local storage disabled and confirm the in-memory warning.
-- [ ] Download the JSON event log and confirm it contains no entered data.
+## Assumptions to validate
 
-## Screen-to-requirement map
+The six-section structure, institution and funding choices, household fields, county list, help language, and preparation checklist are illustrative—not official requirements or eligibility advice. Confirm all fields, options, documents, privacy practices, and next steps with the responsible service before using them in a real product. Servora is neutral concept branding and is not affiliated with HELB or the Government of Kenya.
 
-The request supplied acceptance descriptions for the listed requirements below, but not the wording for R04, R07, R08, R14, R20, or R29. Those six are explicitly unverified rather than guessed. Global requirements apply on every screen.
+## Manual flow and accessibility checklist
 
-| Screen | Requirements visibly supported |
-|---|---|
-| S1 Create account | R01, R09, R12, R13, R17, R18, R26 |
-| S2 Check your email | R09, R18, R21, R23, R25, R26 |
-| S3 Link expired | R21, R23, R25, R26 |
-| S4 Status-first home | R02, R03, R10, R18, R26 |
-| S5 Step list | R02, R10, R13, R18 |
-| S6 Your details | R03, R09, R10, R13, R18, R26 |
-| S7 Your family | R03, R09, R10, R13, R15, R18, R26 |
-| S8 Documents | R09, R10, R13, R18, R23, R24, R25 |
-| S9 Review | R05, R09, R10, R13, R18 |
-| S10 Submit unavailable | R18, R23, R25, R26 |
-| S11 Submitted | R06, R16, R23, R26 |
-| S12 Status | R22, R26 |
-| S13 Timeout warning | R16, R27 |
-| S14 Signed out | R16, R27 |
-| Global: banner, help, offline notice, tester panel, layout and persistence | R11, R12, R13, R17, R18, R19, R23, R28 |
-| Not specified in supplied acceptance summary | R04, R07, R08, R14, R20, R29 |
-
-This mapping describes intended prototype coverage, not a claim that a formal usability study or conformance audit has passed. Confirm responsive, keyboard, 200% zoom, storage-disabled and contrast checks in the target browsers before treating the checklist as verified.
+- [ ] Sign in with a fictional email, open each section from the checklist, and confirm Academic details is step 3 of 6.
+- [ ] Enter fictional answers; verify draft-saved feedback, refresh, return to the draft, and edit an earlier section.
+- [ ] Try continuing with required fields empty; confirm inline messages identify the issue and focus moves to the first invalid field.
+- [ ] Review and edit answers, submit the simulated application, then inspect confirmation, status, and sign-out/resume.
+- [ ] Use keyboard only; check visible focus, heading focus after navigation, labels, help-dialog open/close/Escape, and live announcements.
+- [ ] Check at 320 px, 360 px, and desktop widths, then zoom to 200%; confirm controls remain usable without horizontal scrolling.
+- [ ] Disable browser storage and confirm the in-memory warning; test reduced-motion settings and inspect browser console/contrast in supported target browsers.

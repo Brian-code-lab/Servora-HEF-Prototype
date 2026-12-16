@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Servora's offline, fictional HEF student application prototype for HCI testing.">
+  <meta name="description" content="A fictional, offline-first student funding application journey by Servora.">
   <meta name="theme-color" content="#f5f8f6">
-  <title>Servora student application prototype</title>
+  <title>Servora student application</title>
   <style>
     :root {
       color-scheme: light;
@@ -30,104 +30,100 @@
     body { margin: 0; min-width: 0; background: #f5f8f6; color: var(--ink); }
     button, input, select { font: inherit; }
     a { color: #064e46; text-decoration-thickness: 0.1em; text-underline-offset: 0.16em; }
-    a:hover { color: #043d37; }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-    .skip-link {
-      position: absolute; top: 0.5rem; left: 0.5rem; z-index: 20;
-      padding: 0.75rem 1rem; transform: translateY(-160%);
-      background: #fff; border: 2px solid var(--accent); border-radius: 0.5rem;
-    }
-    .skip-link:focus { transform: none; }
-    .shell { width: min(100% - 2rem, 28rem); margin-inline: auto; }
-    .prototype-banner {
-      padding: 0.75rem 1rem; background: #173d36; color: #fff;
-      text-align: center; font-weight: 650;
-    }
-    header { padding: 1rem 0 0.75rem; }
-    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 750; letter-spacing: 0.01em; }
-    .brand-mark {
-      display: grid; width: 2.5rem; height: 2.5rem; place-items: center;
-      border-radius: 0.75rem; color: white; background: var(--accent); font-size: 1.2rem;
-    }
-    .test-panel { margin: 0.75rem 0 1rem; border: 1px solid var(--border); border-radius: 0.75rem; background: #fff; }
-    .test-panel summary { min-height: 3rem; padding: 0.75rem 1rem; cursor: pointer; font-weight: 700; }
-    .test-content { padding: 0 1rem 1rem; }
-    .test-content p, .test-content label { font-size: 0.95rem; }
-    .test-grid { display: grid; gap: 0.5rem; }
-    .test-grid button { width: 100%; }
-    .test-meta { margin: 0.75rem 0 0; padding: 0.65rem; border-radius: 0.5rem; background: var(--soft); }
-    .offline {
-      margin: 0 0 1rem; padding: 0.8rem; border: 2px solid #7c2d12;
-      border-radius: 0.65rem; background: #fff7ed; color: #431407;
-    }
-    .offline p { margin: 0 0 0.5rem; }
-    main { min-height: 50vh; padding-bottom: 1rem; }
-    .card { padding: clamp(1rem, 5vw, 1.5rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow); }
-    h1 { margin: 0 0 0.5rem; font-size: clamp(1.55rem, 6vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .shell { width: min(100% - 1rem, 72rem); margin-inline: auto; }
+    .prototype-banner { padding: 0.7rem 0.8rem; background: #173d36; color: #fff; text-align: center; font-weight: 650; }
+    header { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); }
+    .brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--ink); font-weight: 750; text-decoration: none; }
+    .brand-mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 0.75rem; color: #fff; background: var(--accent); font-size: 1.2rem; }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .header-actions[hidden] { display: none; }
+    main { min-height: 65vh; padding: 1.25rem 0 2rem; }
+    footer { padding: 1rem 0 2rem; color: var(--muted); font-size: 0.95rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.55rem, 5vw, 2.2rem); line-height: 1.2; letter-spacing: -0.02em; }
     h2 { margin: 1.5rem 0 0.45rem; font-size: 1.2rem; line-height: 1.3; }
     p { margin: 0.65rem 0; }
-    .muted { color: var(--muted); }
+    .muted, .hint { color: var(--muted); }
     .eyebrow { margin: 0 0 0.3rem; color: var(--muted); font-weight: 700; }
+    .card { min-width: 0; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow); }
+    .narrow { max-width: 42rem; margin-inline: auto; }
+    .notice { margin: 1rem 0; padding: 0.8rem; border-left: 4px solid var(--accent); border-radius: 0.4rem; background: var(--soft); }
+    .notice.warning { border-color: #9a3412; background: #fff7ed; }
+    .notice.error-notice { border-color: var(--danger); background: #fff1f2; color: #4c0519; }
     .status-tag { display: inline-flex; min-height: 2rem; align-items: center; gap: 0.4rem; margin: 0.5rem 0; padding: 0.2rem 0.7rem; border: 1px solid #52736a; border-radius: 999px; background: #edf5f0; font-weight: 700; }
-    .status-tag::before { content: "●"; color: #075e54; font-size: 0.75rem; }
-    .steps { display: grid; gap: 0.65rem; margin: 1.2rem 0; padding: 0; list-style: none; }
-    .steps li { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: 0.6rem; padding: 0.65rem 0; border-bottom: 1px solid #dce5e1; }
-    .step-number { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border: 1px solid #62766f; border-radius: 50%; font-weight: 700; }
-    .step-state { color: var(--muted); font-size: 0.9rem; }
-    .steps li > a { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; width: 100%; min-height: 3rem; }
-    main a[data-action], .review-row a { display: inline-flex; min-height: 3rem; align-items: center; }
+    .status-tag::before { content: "●"; color: var(--accent); font-size: 0.75rem; }
     .field { margin: 1rem 0; }
     label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
-    input:not([type="checkbox"]):not([type="file"]), select {
+    input:not([type="checkbox"]), select {
       display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.75rem;
       border: 1px solid #73857f; border-radius: 0.5rem; color: var(--ink); background: #fff;
     }
     input[type="checkbox"] { width: 1.35rem; height: 1.35rem; margin: 0.15rem 0.65rem 0 0; accent-color: var(--accent); flex: 0 0 auto; }
-    .check-row { display: flex; align-items: flex-start; min-height: 3rem; padding: 0.7rem 0; }
-    .hint { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .hint { margin: 0.25rem 0 0; font-size: 0.95rem; }
     .error { margin: 0.35rem 0 0; color: #881337; font-weight: 650; }
     [aria-invalid="true"] { border-color: var(--danger) !important; }
-    .actions { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
     button, .button-link {
-      display: inline-flex; width: 100%; min-height: 3rem; align-items: center; justify-content: center;
+      display: inline-flex; min-width: 7rem; min-height: 3rem; align-items: center; justify-content: center;
       padding: 0.65rem 1rem; border: 2px solid var(--accent); border-radius: 0.6rem;
-      background: var(--accent); color: #fff; text-align: center; text-decoration: none; font-weight: 750;
-      cursor: pointer;
+      background: var(--accent); color: #fff; text-align: center; text-decoration: none; font-weight: 750; cursor: pointer;
     }
     button:hover, .button-link:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: #fff; }
     button.secondary, .button-link.secondary { background: #fff; color: var(--accent); }
     button.secondary:hover, .button-link.secondary:hover { background: #edf5f0; color: #043d37; }
-    button:disabled { opacity: 0.65; cursor: wait; }
-    .inline-action { display: inline-flex; min-height: 3rem; align-items: center; padding: 0.5rem 0.25rem; font-weight: 700; }
-    .notice { margin: 1rem 0; padding: 0.8rem; border-left: 4px solid var(--accent); border-radius: 0.4rem; background: var(--soft); }
-    .notice.error-notice { border-color: var(--danger); background: #fff1f2; color: #4c0519; }
-    .list { padding-left: 1.35rem; }
-    .list li { margin: 0.45rem 0; }
-    .review-list { margin: 0; }
-    .review-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; padding: 0.75rem 0; border-bottom: 1px solid #dce5e1; }
-    .review-row dt { font-weight: 700; overflow-wrap: anywhere; }
-    .review-row dd { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
-    .review-row a { align-self: center; }
-    .upload-box { margin: 1rem 0; padding: 0.85rem; border: 1px solid var(--border); border-radius: 0.7rem; background: #fbfdfb; }
-    .upload-box input[type="file"] { display: block; max-width: 100%; min-height: 3rem; margin-top: 0.5rem; }
+    button.text-button { min-width: 0; border-color: transparent; background: transparent; color: #064e46; text-decoration: underline; }
+    .inline-check { display: flex; align-items: flex-start; min-height: 3rem; gap: 0.2rem; padding: 0.6rem 0; }
+    .inline-check label { margin: 0; font-weight: 500; }
+    .progress-wrap { margin: 1rem 0; }
     progress { width: 100%; height: 1rem; accent-color: var(--accent); }
-    .progress-label { display: block; margin: 0.4rem 0; font-weight: 650; }
-    .tracker { display: grid; gap: 0.85rem; margin: 1.2rem 0; padding: 0; list-style: none; }
-    .tracker li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; align-items: start; }
-    .tracker-symbol { display: grid; width: 1.4rem; height: 1.4rem; place-items: center; border: 2px solid #52736a; border-radius: 50%; font-size: 0.8rem; font-weight: 800; }
-    footer { padding: 1rem 0 2rem; color: var(--muted); font-size: 0.95rem; }
+    .progress-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-weight: 650; }
+    .app-layout { display: grid; gap: 1rem; }
+    .step-nav { padding: 1rem; border: 1px solid var(--border); border-radius: 1rem; background: #fff; }
+    .step-nav h2 { margin: 0 0 0.6rem; font-size: 1rem; }
+    .step-nav ol, .task-list, .check-list { margin: 0; padding: 0; list-style: none; }
+    .step-nav ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+    .step-nav button { width: 100%; min-width: 0; min-height: 3rem; justify-content: flex-start; gap: 0.45rem; padding: 0.45rem 0.6rem; border-width: 1px; border-color: transparent; background: #f5f8f6; color: var(--ink); text-align: left; font-size: 0.92rem; }
+    .step-nav button[aria-current="step"] { border-color: var(--accent); background: #eaf2ee; color: #173d36; }
+    .step-nav button .nav-number { flex: 0 0 auto; font-weight: 800; }
+    .step-nav button .nav-state { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+    .step-content { min-width: 0; }
+    .task-list { display: grid; gap: 0.65rem; margin: 1rem 0; }
+    .task-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.8rem 0; border-bottom: 1px solid #dce5e1; }
+    .task-list li > div { min-width: 0; }
+    .task-list button { flex: 0 0 auto; min-width: 6rem; }
+    .review-section { padding: 0.75rem 0; border-bottom: 1px solid #dce5e1; }
+    .review-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .review-heading h2 { margin: 0; }
+    .review-row { display: grid; grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 1fr); gap: 0.6rem; padding: 0.35rem 0; }
+    .review-row dt { font-weight: 650; overflow-wrap: anywhere; }
+    .review-row dd { margin: 0; overflow-wrap: anywhere; }
+    .check-list li { padding: 0.25rem 0; }
+    .saved-status { min-height: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+    .saved-status[hidden], [hidden] { display: none !important; }
+    .offline-note { margin: 0.75rem 0; }
     .global-help { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 0.4rem 0 0.8rem; pointer-events: none; }
-    .global-help button { width: auto; min-width: 6rem; pointer-events: auto; box-shadow: var(--shadow); }
-    dialog { width: min(calc(100% - 1.5rem), 28rem); max-height: min(85vh, 42rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; color: var(--ink); background: #fff; box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%); }
+    .global-help button { min-width: 6rem; pointer-events: auto; box-shadow: var(--shadow); }
+    dialog { width: min(calc(100% - 1.5rem), 30rem); max-height: min(85vh, 42rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; color: var(--ink); background: #fff; box-shadow: 0 1rem 3rem rgb(17 35 31 / 25%); }
     dialog::backdrop { background: rgb(17 35 31 / 55%); }
-    .dialog-close { margin-top: 1rem; }
-    .timer { font-variant-numeric: tabular-nums; font-weight: 750; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    @media (min-width: 40rem) {
-      header { padding-top: 1.25rem; }
-      .test-grid { grid-template-columns: 1fr 1fr; }
-      .actions.two { grid-template-columns: 1fr 1fr; }
-      .actions button { width: 100%; }
+    @media (min-width: 52rem) {
+      main { padding-top: 2rem; }
+      .app-layout { grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+      .step-nav { position: sticky; top: 1rem; }
+      .step-nav ol { grid-template-columns: 1fr; }
+      .step-nav button { font-size: 1rem; }
+    }
+    @media (max-width: 24rem) {
+      .shell { width: min(100% - 0.75rem, 72rem); }
+      header { gap: 0.4rem; }
+      .header-actions { gap: 0.2rem; }
+      .header-actions button { min-width: 0; padding-inline: 0.5rem; }
+      .task-list li { display: block; }
+      .task-list button { margin-top: 0.5rem; }
+      .review-row { grid-template-columns: 1fr; gap: 0.1rem; }
+    }
+    @media (max-width: 36rem) {
+      .brand .muted, #signed-in-label { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -135,670 +131,460 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to application</a>
   <div class="prototype-banner">Prototype with fictional data. Not affiliated with HELB or the Government of Kenya.</div>
   <div class="shell">
     <header>
-      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Servora <span class="muted">· Student application</span></span></div>
-    </header>
-
-    <details class="test-panel">
-      <summary>For testers, not part of the design</summary>
-      <div class="test-content">
-        <p>Use fictional details only. These controls demonstrate recovery states.</p>
-        <div class="test-grid">
-          <button type="button" class="secondary" data-test="expire">Make activation link expire (5 sec)</button>
-          <button type="button" class="secondary" data-test="upload-fail">Make first upload fail</button>
-          <button type="button" class="secondary" data-test="submit-fail">Make first submit fail</button>
-          <button type="button" class="secondary" data-test="offline">Simulate offline</button>
-          <button type="button" class="secondary" data-test="timeout">Trigger session timeout warning</button>
-          <button type="button" class="secondary" data-test="restart">Restart prototype (clear saved state)</button>
-          <button type="button" class="secondary" data-test="download">Download log (JSON)</button>
-        </div>
-        <p class="test-meta">Task time: <span id="task-timer" class="timer">00:00</span><br>Test events: <span id="event-count">0</span> (screen names and event types only; no personal data)</p>
-        <div id="test-announcement" class="visually-hidden" aria-live="polite"></div>
+      <a class="brand" href="#" data-action="home" aria-label="Servora student application home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Servora <span class="muted">· Student application</span></span>
+      </a>
+      <div class="header-actions" id="session-actions" hidden>
+        <span id="signed-in-label" class="muted"></span>
+        <button type="button" class="secondary" data-action="sign-out">Sign out</button>
       </div>
-    </details>
-
-    <div id="offline-banner" class="offline" role="status" hidden>
-      <p>You are offline. Your work is saved on this phone. We will carry on when you are back.</p>
-      <button type="button" class="secondary" id="retry-connection">Retry connection</button>
+    </header>
+    <div id="storage-warning" class="notice warning" role="status" hidden></div>
+    <div id="offline-note" class="notice offline-note" aria-labelledby="offline-label" hidden>
+      <p id="offline-label"><strong>You are offline.</strong> You can keep working. Your draft stays on this device if browser storage is available.</p>
+      <button type="button" class="secondary" id="check-connection">Check connection</button>
+      <span id="connection-result" role="status" aria-live="polite"></span>
     </div>
-
     <main id="main">
-      <div id="screen" aria-live="off"></div>
+      <div id="screen"></div>
       <div class="global-help"><button type="button" class="secondary" id="open-help">Get help</button></div>
     </main>
-    <footer>Illustrative fields and wording. Check official application requirements before relying on them.</footer>
+    <footer>
+      Fields and eligibility rules are illustrative. Confirm current requirements with the responsible service before relying on them.
+      <span class="saved-status" id="saved-status" aria-live="polite"></span>
+      All sign-in, saving, submission, review and status shown here are simulations. Nothing is sent to a service.
+    </footer>
   </div>
-
   <dialog id="help-dialog" aria-labelledby="help-title">
     <h2 id="help-title">Get help from a person</h2>
     <p>If you need support, contact:</p>
     <p><strong>Phone:</strong> [HELP PHONE]<br><strong>Email:</strong> [HELP EMAIL]</p>
-    <p><strong>Reference to quote:</strong> <span id="help-reference">Not available yet</span></p>
-    <p class="muted">This prototype does not send your information to anyone.</p>
-    <button type="button" class="secondary dialog-close" id="close-help">Close help</button>
+    <p class="muted">These are placeholders. This prototype does not send your information to anyone.</p>
+    <button type="button" class="secondary" id="close-help">Close help</button>
   </dialog>
-
-  <dialog id="timeout-dialog" aria-labelledby="timeout-title">
-    <h2 id="timeout-title">Are you still there?</h2>
-    <p>Your work is saved on this phone. For your privacy, we will sign you out in <span id="timeout-countdown" class="timer">60</span> seconds.</p>
-    <div class="actions two">
-      <button type="button" id="stay-signed-in">Stay signed in</button>
-      <button type="button" class="secondary" id="sign-out-timeout">Sign out</button>
-    </div>
-  </dialog>
-
   <div id="live-message" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <script>
     (function () {
       "use strict";
-      var STORAGE_KEY = "servora-hef-prototype-v1";
-      var steps = [
-        { title: "Your details", screen: "step1" },
-        { title: "Your family", screen: "step2" },
-        { title: "Documents", screen: "step3" },
-        { title: "Review", screen: "step4" }
-      ];
+      var STORAGE_KEY = "servora-hef-student-journey-v2";
+      var stepNames = ["Your details", "Contact", "Academic details", "Household", "What to prepare", "Review and submit"];
       var defaults = {
-        screen: "register", email: "", accountCreated: false, activationUntil: 0,
-        currentStep: 1, doneSteps: [], details: { name: "", mobile: "", county: "" },
-        family: { guardian: "", relationship: "", mobile: "", household: "" },
-        documents: { admission: null, guardianId: null }, status: "Not started",
-        reference: "", submittedAt: "", consent: false, failFirstUpload: false,
-        failFirstSubmit: false, uploadFailedOnce: false, submitFailedOnce: false
+        signedIn: false, email: "", screen: "signin", currentStep: 1, status: "Draft",
+        personal: { name: "", email: "", phone: "" },
+        contact: { county: "", preferred: "" },
+        academic: { institutionType: "", fundingType: "", institutionName: "", admissionNumber: "" },
+        household: { size: "", caregiverRelation: "" },
+        readiness: { admission: false, identity: false, household: false },
+        visited: [], consent: false, reference: "", submittedAt: ""
       };
+      var memoryOnly = false;
       var state = loadState();
-      var inMemoryOnly = false;
-      var uploadBusy = false;
-      var submitBusy = false;
-      var offlineOverride = false;
-      var eventLog = [];
-      var startedAt = Date.now();
-      var activationTimer = null;
-      var timeoutTimer = null;
-      var inactivityTimer = null;
-      var inactivitySeconds = 600;
       var screenEl = document.getElementById("screen");
       var liveEl = document.getElementById("live-message");
+      var counties = ["Baringo", "Bomet", "Bungoma", "Busia", "Elgeyo-Marakwet", "Embu", "Garissa", "Homa Bay", "Isiolo", "Kajiado", "Kakamega", "Kericho", "Kiambu", "Kilifi", "Kirinyaga", "Kisii", "Kisumu", "Kitui", "Kwale", "Laikipia", "Lamu", "Machakos", "Makueni", "Mandera", "Marsabit", "Meru", "Migori", "Mombasa", "Murang'a", "Nairobi", "Nakuru", "Nandi", "Narok", "Nyamira", "Nyandarua", "Nyeri", "Samburu", "Siaya", "Taita-Taveta", "Tana River", "Tharaka-Nithi", "Trans Nzoia", "Turkana", "Uasin Gishu", "Vihiga", "Wajir", "West Pokot"];
 
+      function clone(value) { return JSON.parse(JSON.stringify(value)); }
       function loadState() {
         try {
-          var saved = window.localStorage.getItem(STORAGE_KEY);
-          if (!saved) return clone(defaults);
-          var parsed = JSON.parse(saved);
-          return Object.assign(clone(defaults), parsed, {
-            details: Object.assign({}, defaults.details, parsed.details || {}),
-            family: Object.assign({}, defaults.family, parsed.family || {}),
-            documents: Object.assign({}, defaults.documents, parsed.documents || {})
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return clone(defaults);
+          var saved = JSON.parse(raw);
+          return Object.assign(clone(defaults), saved, {
+            personal: Object.assign({}, defaults.personal, saved.personal || {}),
+            contact: Object.assign({}, defaults.contact, saved.contact || {}),
+            academic: Object.assign({}, defaults.academic, saved.academic || {}),
+            household: Object.assign({}, defaults.household, saved.household || {}),
+            readiness: Object.assign({}, defaults.readiness, saved.readiness || {}),
+            visited: Array.isArray(saved.visited) ? saved.visited : []
           });
         } catch (error) {
+          memoryOnly = true;
           return clone(defaults);
         }
       }
-      function clone(value) { return JSON.parse(JSON.stringify(value)); }
-      function saveState() {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          inMemoryOnly = false;
-        } catch (error) {
-          var shouldAnnounce = !inMemoryOnly;
-          inMemoryOnly = true;
-          if (shouldAnnounce) announce("Your browser cannot save this work. It will stay available only until this tab closes.");
-        }
-      }
-      function announce(message) { liveEl.textContent = message; }
       function escapeHtml(value) {
         return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
         });
       }
-      function logEvent(type) {
-        eventLog.push({ time: new Date().toISOString(), event: type, screen: state.screen });
-        document.getElementById("event-count").textContent = String(eventLog.length);
+      function announce(message) { liveEl.textContent = message; }
+      function saveState(message) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          memoryOnly = false;
+        } catch (error) {
+          memoryOnly = true;
+        }
+        updateNotices();
+        if (message) {
+          document.getElementById("saved-status").textContent = message;
+          announce(message);
+        }
       }
-      function changeScreen(screen, focus) {
-        state.screen = screen;
-        saveState();
-        logEvent("screen");
-        render(Boolean(focus));
-        if (screen === "email") startActivationTimer();
+      function updateNotices() {
+        var warning = document.getElementById("storage-warning");
+        warning.hidden = !memoryOnly;
+        warning.textContent = "This browser cannot save your draft. Your answers will stay available only until this tab closes.";
+        document.getElementById("offline-note").hidden = navigator.onLine;
       }
-      function markStepDone(number) {
-        if (state.doneSteps.indexOf(number) === -1) state.doneSteps.push(number);
-        state.currentStep = Math.max(state.currentStep, Math.min(number + 1, 4));
-        state.status = "In progress";
-        saveState();
+      function value(group, key) { return state[group][key] || ""; }
+      function errorId(group, key) { return "error-" + group + "-" + key; }
+      function field(group, key, label, options) {
+        options = options || {};
+        var id = group + "-" + key;
+        var val = value(group, key);
+        var required = options.required ? " required" : "";
+        var described = options.hint ? ' aria-describedby="' + id + '-hint ' + errorId(group, key) + '"' : ' aria-describedby="' + errorId(group, key) + '"';
+        var input;
+        if (options.select) {
+          input = '<select id="' + id + '" data-bind="' + group + '.' + key + '"' + required + described + '><option value="">Choose an option</option>' +
+            options.select.map(function (item) { return '<option value="' + escapeHtml(item) + '"' + (val === item ? " selected" : "") + '>' + escapeHtml(item) + '</option>'; }).join("") + '</select>';
+        } else {
+          input = '<input id="' + id + '" type="' + (options.type || "text") + '" data-bind="' + group + '.' + key + '"' +
+            (options.autocomplete ? ' autocomplete="' + options.autocomplete + '"' : "") +
+            (options.inputmode ? ' inputmode="' + options.inputmode + '"' : "") +
+            (options.min ? ' min="' + options.min + '"' : "") + (options.max ? ' max="' + options.max + '"' : "") +
+            (options.placeholder ? ' placeholder="' + options.placeholder + '"' : "") + required + described +
+            ' value="' + escapeHtml(val) + '">';
+        }
+        return '<div class="field"><label for="' + id + '">' + label + (options.required ? ' <span aria-hidden="true">*</span>' : "") + '</label>' + input +
+          (options.hint ? '<p class="hint" id="' + id + '-hint">' + options.hint + '</p>' : "") +
+          '<p class="error" id="' + errorId(group, key) + '" hidden></p></div>';
       }
-      function stepScreen(number) { return steps[number - 1].screen; }
-      function stepHeading() {
-        var index = parseInt(state.screen.replace("step", ""), 10) - 1;
-        return steps[index] ? steps[index].title : "";
+      function signInScreen() {
+        return '<section class="card narrow"><p class="eyebrow">Student application</p><h1 id="screen-title" tabindex="-1">Sign in to your application</h1>' +
+          '<p>Use the email for your application to return to your saved draft.</p><form id="signin-form" novalidate>' +
+          '<div class="field"><label for="signin-email">Email address</label><input id="signin-email" type="email" autocomplete="email" required value="' + escapeHtml(state.email || state.personal.email) + '" aria-describedby="signin-hint signin-error">' +
+          '<p class="hint" id="signin-hint">Use a fictional email address in this prototype. No password is requested or stored.</p><p class="error" id="signin-error" hidden></p></div>' +
+          '<div class="actions"><button type="submit">Continue</button></div></form>' +
+          '<p class="muted">Sign-in is simulated. Any valid fictional email opens this local demonstration.</p></section>';
       }
-      function stepIndicator(number) {
-        return '<p class="eyebrow">Step ' + number + ' of 4 · ' + escapeHtml(steps[number - 1].title) + '</p>';
+      function stepDone(step) {
+        if (step === 1) return Boolean(state.personal.name.trim() && validEmail(state.personal.email) && validPhone(state.personal.phone));
+        if (step === 2) return Boolean(state.contact.county);
+        if (step === 3) return Boolean(state.academic.institutionType && state.academic.fundingType && state.academic.institutionName.trim() && state.academic.admissionNumber.trim());
+        if (step === 4) return Boolean(Number(state.household.size) >= 1);
+        if (step === 5) return state.visited.indexOf(5) !== -1;
+        return state.status === "Submitted";
       }
-      function inputError(id) { return '<p class="error" id="' + id + '-error" hidden></p>'; }
-      function valueAttr(value) { return ' value="' + escapeHtml(value) + '"'; }
-      function screenTemplate() {
-        if (state.screen === "register") return registerScreen();
-        if (state.screen === "email") return emailScreen();
-        if (state.screen === "expired") return expiredScreen();
-        if (state.screen === "home") return homeScreen();
-        if (state.screen === "steps") return stepListScreen();
-        if (/^step[1-4]$/.test(state.screen)) return applicationStepScreen(Number(state.screen.slice(-1)));
-        if (state.screen === "unavailable") return unavailableScreen();
-        if (state.screen === "submitted") return submittedScreen();
-        if (state.screen === "status") return statusScreen();
-        if (state.screen === "signedout") return signedOutScreen();
-        return registerScreen();
+      function requiredDone() { return [1, 2, 3, 4].filter(stepDone).length; }
+      function nextIncomplete() {
+        for (var i = 1; i <= 4; i += 1) if (!stepDone(i)) return i;
+        return 5;
       }
-      function registerScreen() {
-        return '<section class="card"><p class="eyebrow">First-time undergraduate applicant</p><h1 id="screen-title" tabindex="-1">Create your account</h1>' +
-          '<p>Start a new application with an email address you can open on this phone.</p>' +
-          '<form id="register-form" novalidate>' +
-          '<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required' + valueAttr(state.email) + ' aria-describedby="email-hint email-error"><p class="hint" id="email-hint">Use a fictional address for this prototype.</p>' + inputError("email") + '</div>' +
-          '<div class="field"><label for="password">Create a password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint password-error"><p class="hint" id="password-hint">At least 8 characters. Do not use a real password.</p>' + inputError("password") + '</div>' +
-          '<div class="actions"><button type="submit">Create account</button></div></form>' +
-          '<p class="muted">Your password is not saved by this prototype.</p></section>';
+      function stepStatus(step) {
+        if (step === 5) return stepDone(step) ? "Reviewed" : "Optional";
+        if (stepDone(step)) return "Complete";
+        return step === state.currentStep && state.screen === "application" ? "Current" : "Not started";
       }
-      function emailScreen() {
-        return '<section class="card"><p class="eyebrow">Account created</p><h1 id="screen-title" tabindex="-1">Check your email</h1>' +
-          '<p>We sent a simulated activation link to <strong>' + escapeHtml(state.email) + '</strong>.</p>' +
-          '<p class="notice">Link expires in <strong id="activation-countdown" class="timer">03:00</strong>. Check your spam folder if you do not see it.</p>' +
-          '<div class="actions"><button type="button" data-action="activate">Open the link in the email (simulated)</button><button type="button" class="secondary" data-action="resend">Send me a new link</button></div></section>';
+      function stepNavigation() {
+        return '<nav class="step-nav" aria-label="Application sections"><h2>Application progress</h2><ol>' +
+          stepNames.map(function (name, index) {
+            var number = index + 1;
+            return '<li><button type="button" data-step="' + number + '"' + (state.currentStep === number ? ' aria-current="step"' : "") + '><span class="nav-number">' + number +
+              '</span><span>' + name + '<span class="nav-state">' + stepStatus(number) + '</span></span></button></li>';
+          }).join("") + '</ol></nav>';
       }
-      function expiredScreen() {
-        return '<section class="card"><p class="eyebrow">Activation link</p><h1 id="screen-title" tabindex="-1">This link has expired</h1>' +
-          '<p>The link ran out. Your account is saved, so you do not need to register again.</p>' +
-          '<div class="actions"><button type="button" data-action="resend">Send me a new link</button><button type="button" class="secondary" data-action="help">Get help from a person</button></div></section>';
-      }
-      function mainAction() {
-        if (state.status === "Submitted") return '<button type="button" data-action="status">Check status</button>';
-        if (state.status === "In progress") return '<button type="button" data-action="continue">Continue</button>';
-        return '<button type="button" data-action="start">Start</button>';
+      function progressMarkup() {
+        return '<div class="progress-wrap"><div class="progress-caption"><span>Application details</span><span>' + requiredDone() + ' of 4 sections complete</span></div>' +
+          '<progress max="4" value="' + requiredDone() + '" aria-label="' + requiredDone() + ' of 4 required application sections complete"></progress></div>';
       }
       function homeScreen() {
-        return '<section class="card"><p class="eyebrow">Your application</p><h1 id="screen-title" tabindex="-1">Welcome to your checklist</h1>' +
-          '<p>Complete four short steps. Your answers save on this phone as you go.</p><span class="status-tag">' + escapeHtml(state.status) + '</span>' +
-          '<div class="actions">' + mainAction() + '</div><h2>Have ready</h2><ul class="list"><li>Your admission letter</li><li>Parent or guardian details</li></ul>' +
-          '<p><a href="#" data-action="steps">See all steps</a></p></section>';
+        var firstName = state.personal.name.trim().split(/\s+/)[0];
+        var task = state.status === "Submitted" ? "Check your application status" : (requiredDone() === 4 ? "Review and submit your application" : "Continue your application");
+        var action = state.status === "Submitted" ? "status" : "continue";
+        return '<section class="card"><p class="eyebrow">Applicant home</p><h1 id="screen-title" tabindex="-1">Welcome' + (firstName ? ", " + escapeHtml(firstName) : "") + '</h1>' +
+          '<p>Your application and next steps, in one place.</p><span class="status-tag">' + escapeHtml(state.status) + '</span>' + progressMarkup() +
+          '<div class="notice"><strong>Next task</strong><p>' + task + '</p><button type="button" data-action="' + action + '">' + (action === "status" ? "View status" : "Continue") + '</button></div>' +
+          '<h2>Application checklist</h2><p class="muted">You can return to any section and change it before submitting.</p><ol class="task-list">' +
+          stepNames.map(function (name, index) {
+            var number = index + 1;
+            return '<li><div><strong>' + number + '. ' + name + '</strong><br><span class="muted">' + stepStatus(number) + '</span></div><button type="button" class="secondary" data-step="' + number + '">' + (stepDone(number) ? "Review" : "Open") + '</button></li>';
+          }).join("") + '</ol><p class="muted">Your draft is stored only in this browser. You can sign out and return on this device.</p></section>';
       }
-      function stepListScreen() {
-        var items = steps.map(function (step, index) {
-          var number = index + 1;
-          var done = state.doneSteps.indexOf(number) !== -1;
-          var current = state.currentStep === number && !done && state.status !== "Submitted";
-          var label = done ? "Done" : (current ? "Current" : "Not started");
-          var content = '<span class="step-number" aria-hidden="true">' + number + '</span><span>' + escapeHtml(step.title) + '</span><span class="step-state">' + label + '</span>';
-          return '<li>' + (done || current ? '<a href="#" data-step="' + number + '" aria-label="Open step ' + number + ': ' + escapeHtml(step.title) + '">' + content + '</a>' : '<span aria-disabled="true">' + content + '</span>') + '</li>';
-        }).join("");
-        return '<section class="card"><p class="eyebrow">Application checklist</p><h1 id="screen-title" tabindex="-1">See all steps</h1><p>Choose a completed step to check or change an answer.</p><ol class="steps">' + items + '</ol>' +
-          '<div class="actions"><button type="button" class="secondary" data-action="back-home">Back</button></div></section>';
-      }
-      function backButton() {
-        return '<button type="button" class="secondary" data-action="back-step">Back</button>';
-      }
-      function applicationStepScreen(number) {
-        if (number === 1) return detailsScreen();
-        if (number === 2) return familyScreen();
-        if (number === 3) return documentsScreen();
+      function stepBody(step) {
+        if (step === 1) return '<p>Tell us who is applying. Use fictional details only.</p>' +
+          field("personal", "name", "Full name", { required: true, autocomplete: "name" }) +
+          field("personal", "email", "Email address", { required: true, type: "email", autocomplete: "email", hint: "This is the email address you used to sign in." }) +
+          field("personal", "phone", "Mobile number", { required: true, type: "tel", inputmode: "tel", autocomplete: "tel", placeholder: "+254 700 000 000", hint: "Enter a fictional number with 7 to 15 digits." });
+        if (step === 2) return '<p>Choose where you live and how you would prefer to be contacted.</p>' +
+          field("contact", "county", "County", { required: true, select: counties }) +
+          field("contact", "preferred", "Preferred way to contact you", { select: ["Email", "Phone call", "Text message"], hint: "This preference is illustrative; no message will be sent." });
+        if (step === 3) return '<p>Share the details of the institution you plan to attend.</p>' +
+          field("academic", "institutionType", "Type of institution", { required: true, select: ["University", "TVET college", "Other institution"] }) +
+          field("academic", "fundingType", "Funding type", { required: true, select: ["Government-sponsored", "Self-sponsored", "Not sure yet"], hint: "Confirm the available categories against current official guidance." }) +
+          field("academic", "institutionName", "Institution name", { required: true, autocomplete: "organization" }) +
+          field("academic", "admissionNumber", "Admission number", { required: true, hint: "Use a fictional example. Do not enter a real identifier." });
+        if (step === 4) return '<p>These optional context details help show how a real application might be organised. Use fictional answers.</p>' +
+          field("household", "size", "People in your household", { required: true, type: "number", min: "1", max: "30", inputmode: "numeric", hint: "Enter a number from 1 to 30, including yourself." }) +
+          field("household", "caregiverRelation", "Relationship to a parent or caregiver", { select: ["Parent", "Guardian", "Other relative", "Prefer not to say"], hint: "This answer is optional in this prototype." });
+        if (step === 5) return '<p>A preparation checklist can help you gather information before you submit. You do not need to upload files here.</p>' +
+          '<div class="notice"><strong>Nothing is uploaded or stored as a file.</strong><p>These checks are a private reminder in this browser, not a document submission.</p></div>' +
+          checkItem("admission", "I have my admission details available") +
+          checkItem("identity", "I know which identity document I may need") +
+          checkItem("household", "I have the household information I may need") +
+          '<p class="muted">This checklist is optional. You can continue without selecting every item.</p>';
         return reviewScreen();
       }
-      function detailsScreen() {
-        return '<section class="card">' + stepIndicator(1) + '<h1 id="screen-title" tabindex="-1">Your details</h1><p>Tell us who is applying.</p><form id="details-form" novalidate>' +
-          '<div class="field"><label for="full-name">Full name</label><input id="full-name" name="name" autocomplete="name" required' + valueAttr(state.details.name) + ' aria-describedby="full-name-error">' + inputError("full-name") + '</div>' +
-          '<div class="field"><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0712 345 678" required' + valueAttr(state.details.mobile) + ' aria-describedby="mobile-hint mobile-error"><p class="hint" id="mobile-hint">Use 10 digits starting with 07 or 01.</p>' + inputError("mobile") + '</div>' +
-          '<div class="field"><label for="county">County</label><select id="county" name="county" required aria-describedby="county-error"><option value="">Choose a county</option>' + countyOptions() + '</select>' + inputError("county") + '</div>' +
-          '<div class="actions two">' + backButton() + '<button type="submit">Save and continue</button></div></form></section>';
+      function checkItem(key, text) {
+        return '<div class="inline-check"><input id="ready-' + key + '" type="checkbox" data-check="readiness.' + key + '"' + (state.readiness[key] ? " checked" : "") + '><label for="ready-' + key + '">' + text + '</label></div>';
       }
-      function countyOptions() {
-        var counties = ["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
-        return counties.map(function (county) { return '<option' + (state.details.county === county ? ' selected' : '') + '>' + escapeHtml(county) + '</option>'; }).join("");
-      }
-      function familyScreen() {
-        var relations = ["Mother","Father","Guardian","Other relative"];
-        var options = '<option value="">Choose a relationship</option>' + relations.map(function (value) {
-          return '<option' + (state.family.relationship === value ? ' selected' : '') + '>' + value + '</option>';
-        }).join("");
-        return '<section class="card">' + stepIndicator(2) + '<h1 id="screen-title" tabindex="-1">Your family</h1><p>Share one parent or guardian contact for this application.</p><form id="family-form" novalidate>' +
-          '<div class="field"><label for="guardian">Parent or guardian name</label><input id="guardian" name="guardian" autocomplete="off" required' + valueAttr(state.family.guardian) + ' aria-describedby="guardian-error">' + inputError("guardian") + '</div>' +
-          '<div class="field"><label for="relationship">Relationship to you</label><select id="relationship" name="relationship" required aria-describedby="relationship-error">' + options + '</select>' + inputError("relationship") + '</div>' +
-          '<div class="field"><label for="guardian-mobile">Their mobile number</label><input id="guardian-mobile" name="mobile" type="tel" inputmode="numeric" placeholder="0712 345 678" required' + valueAttr(state.family.mobile) + ' aria-describedby="guardian-mobile-hint guardian-mobile-error"><p class="hint" id="guardian-mobile-hint">Use 10 digits starting with 07 or 01.</p>' + inputError("guardian-mobile") + '</div>' +
-          '<div class="field"><label for="household">Household size <span class="muted">(optional)</span></label><input id="household" name="household" type="number" min="1" max="30" inputmode="numeric"' + valueAttr(state.family.household) + ' aria-describedby="household-hint household-error"><p class="hint" id="household-hint">Number of people in the household, if you know it.</p>' + inputError("household") + '</div>' +
-          '<details><summary>Why do we ask this?</summary><p>These details are included to illustrate questions that may help assess a student\'s circumstances. Confirm the official requirements before using them.</p></details>' +
-          '<div class="actions two">' + backButton() + '<button type="submit">Save and continue</button></div></form></section>';
-      }
-      function documentItem(key, title, required, purpose) {
-        var doc = state.documents[key];
-        var failed = doc && doc.failed;
-        return '<div class="upload-box"><h2>' + title + (required ? ' <span aria-label="required">*</span>' : ' <span class="muted">(optional)</span>') + '</h2><p>' + purpose + '</p>' +
-          '<p class="hint">Accepted: PDF, JPG or PNG. Maximum file size: 2 MB. This demo keeps file details only; it does not upload files.</p>' +
-          (doc && doc.name ? '<p class="' + (failed ? 'error' : 'notice') + '" role="status">' + (failed ? 'The upload did not finish. Your other answers are saved. Check your connection and choose the file again.' : 'Ready: ' + escapeHtml(doc.name) + ' (' + escapeHtml(doc.sizeLabel) + ').') + '</p>' : '') +
-          (doc && doc.progress ? '<label class="progress-label" for="upload-progress-' + key + '">Uploading ' + escapeHtml(title.toLowerCase()) + '</label><progress id="upload-progress-' + key + '" max="100" value="65">65%</progress>' : '') +
-          '<label for="file-' + key + '">' + (doc && !failed ? 'Replace ' + title.toLowerCase() : 'Choose ' + title.toLowerCase()) + '</label><input id="file-' + key + '" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file="' + key + '" aria-describedby="' + key + '-file-error">' +
-          '<p class="error" id="' + key + '-file-error" hidden></p>' +
-          (failed ? '<button type="button" class="secondary" data-retry-upload="' + key + '">Retry upload</button>' : '') + '</div>';
-      }
-      function documentsScreen() {
-        return '<section class="card">' + stepIndicator(3) + '<h1 id="screen-title" tabindex="-1">Your documents</h1><p>Choose the documents shown below. Files stay on this phone in this simulation.</p>' +
-          '<div id="upload-message" aria-live="polite"></div>' + documentItem("admission", "Admission letter", true, "Shows that you have an offer to study.") +
-          documentItem("guardianId", "Parent or guardian ID copy", false, "Optional in this prototype; shown only as an example.") +
-          '<div class="actions two">' + backButton() + '<button type="button" data-action="continue-review">Save and continue</button></div></section>';
-      }
-      function reviewRow(label, value, target, stepNumber) {
-        return '<div class="review-row"><div><dt>' + label + '</dt><dd>' + escapeHtml(value || "Not provided") + '</dd></div><a href="#" data-step="' + stepNumber + '">Edit</a></div>';
+      function reviewGroup(title, group, entries, step) {
+        return '<section class="review-section"><div class="review-heading"><h2>' + title + '</h2><button type="button" class="text-button" data-step="' + step + '">Edit</button></div><dl>' +
+          entries.map(function (entry) {
+            return '<div class="review-row"><dt>' + entry[0] + '</dt><dd>' + escapeHtml(value(group, entry[1]) || "Not provided") + '</dd></div>';
+          }).join("") + '</dl></section>';
       }
       function reviewScreen() {
-        var admission = state.documents.admission && !state.documents.admission.failed ? state.documents.admission.name : "Not added";
-        var guardianId = state.documents.guardianId && !state.documents.guardianId.failed ? state.documents.guardianId.name : "Not added (optional)";
-        return '<section class="card">' + stepIndicator(4) + '<h1 id="screen-title" tabindex="-1">Review your application</h1><p>Check each answer. Choose Edit to make a change before you submit.</p>' +
-          '<dl class="review-list">' + reviewRow("Full name", state.details.name, "step1", 1) + reviewRow("Mobile number", state.details.mobile, "step1", 1) +
-          reviewRow("County", state.details.county, "step1", 1) + reviewRow("Parent or guardian", state.family.guardian, "step2", 2) +
-          reviewRow("Relationship", state.family.relationship, "step2", 2) + reviewRow("Their mobile number", state.family.mobile, "step2", 2) +
-          reviewRow("Household size", state.family.household, "step2", 2) + reviewRow("Admission letter", admission, "step3", 3) +
-          reviewRow("Parent or guardian ID copy", guardianId, "step3", 3) + '</dl>' +
-          '<div class="field"><label class="check-row" for="consent"><input id="consent" type="checkbox"' + (state.consent ? " checked" : "") + '><span>I have checked these fictional details and agree to submit this demo application.</span></label><p class="error" id="consent-error" hidden></p></div>' +
-          '<div class="actions two">' + backButton() + '<button type="button" data-action="submit">Submit application</button></div></section>';
+        return '<p>Check your answers. You can edit any section before submitting.</p>' +
+          reviewGroup("Your details", "personal", [["Full name", "name"], ["Email address", "email"], ["Mobile number", "phone"]], 1) +
+          reviewGroup("Contact", "contact", [["County", "county"], ["Preferred contact", "preferred"]], 2) +
+          reviewGroup("Academic details", "academic", [["Type of institution", "institutionType"], ["Funding type", "fundingType"], ["Institution name", "institutionName"], ["Admission number", "admissionNumber"]], 3) +
+          reviewGroup("Household", "household", [["Household size", "size"], ["Caregiver relationship", "caregiverRelation"]], 4) +
+          '<div class="field"><div class="inline-check"><input id="consent" type="checkbox" data-confirm' + (state.consent ? " checked" : "") + '><label for="consent">I have reviewed these fictional answers and want to submit this simulated application.</label></div><p class="error" id="consent-error" hidden></p></div>' +
+          '<div id="submit-error" class="notice error-notice" role="alert" hidden></div><p class="muted">Selecting submit will only create a local confirmation in this browser. No application is sent.</p>';
       }
-      function unavailableScreen() {
-        return '<section class="card"><p class="eyebrow">Not submitted</p><h1 id="screen-title" tabindex="-1">We could not submit right now</h1><p class="notice error-notice">Your application is saved. Nothing was lost.</p><p>Check your connection, then try again. You can also return to review or ask a person for help.</p>' +
-          '<div class="actions"><button type="button" data-action="submit-retry">Try again</button><button type="button" class="secondary" data-action="review">Back to review</button><button type="button" class="secondary" data-action="help">Get help from a person</button></div></section>';
+      function applicationScreen() {
+        var step = state.currentStep;
+        return '<div class="app-layout">' + stepNavigation() + '<section class="card step-content"><p class="eyebrow">Step ' + step + ' of 6</p>' +
+          '<h1 id="screen-title" tabindex="-1">' + stepNames[step - 1] + '</h1><form id="step-form" novalidate>' + stepBody(step) +
+          '<div class="actions"><button type="button" class="secondary" data-action="back">' + (step === 1 ? "Back to home" : "Back") + '</button>' +
+          (step === 6 ? '<button type="button" data-action="submit">Submit application</button>' : '<button type="submit">' + (step === 5 ? "Review answers" : "Save and continue") + '</button>') +
+          '<button type="button" class="text-button" data-action="save-exit">Save and exit</button></div></form></section></div>';
       }
-      function submittedScreen() {
-        var dateText = state.submittedAt ? new Date(state.submittedAt).toLocaleString() : "Just now";
-        return '<section class="card"><p class="eyebrow">Application received</p><h1 id="screen-title" tabindex="-1">Your application is submitted</h1><span class="status-tag">Submitted</span>' +
-          '<p><strong>Reference:</strong> ' + escapeHtml(state.reference || "SRV-DEMO-0001") + '</p><p><strong>Date and time:</strong> ' + escapeHtml(dateText) + '</p>' +
-          '<p class="notice">What happens next: the application will be reviewed. Check the status screen for updates in this prototype.</p><div class="actions"><button type="button" data-action="status">Check status</button><button type="button" class="secondary" data-action="sign-out">Sign out (recommended on a shared phone)</button></div></section>';
+      function confirmationScreen() {
+        return '<section class="card narrow"><p class="eyebrow">Confirmation</p><h1 id="screen-title" tabindex="-1">Your application is submitted</h1>' +
+          '<span class="status-tag">Submitted · simulated</span><p>Your answers remain in this browser. No application was sent to an organisation.</p>' +
+          '<p><strong>Reference for this demonstration:</strong> ' + escapeHtml(state.reference) + '</p>' +
+          '<div class="notice"><strong>What you can do next</strong><p>Check the local status summary or sign out. This confirmation is not an official receipt.</p></div>' +
+          '<div class="actions"><button type="button" data-action="status">View status</button><button type="button" class="secondary" data-action="home">Applicant home</button></div></section>';
       }
       function statusScreen() {
-        var submitted = state.status === "Submitted";
-        return '<section class="card"><p class="eyebrow">Application tracker</p><h1 id="screen-title" tabindex="-1">Your status</h1><span class="status-tag">' + escapeHtml(submitted ? "Submitted" : state.status) + '</span>' +
-          '<p>Your application has been received. This is the one current status for your application.</p><ul class="tracker"><li><span class="tracker-symbol" aria-hidden="true">✓</span><span><strong>Submitted</strong><br><span class="muted">We received your application.</span></span></li>' +
-          '<li><span class="tracker-symbol" aria-hidden="true">2</span><span><strong>Under review</strong><br><span class="muted">The application will be checked.</span></span></li><li><span class="tracker-symbol" aria-hidden="true">3</span><span><strong>Outcome sent</strong><br><span class="muted">You will be told when there is an update.</span></span></li></ul>' +
-          '<p><strong>Last updated:</strong> ' + escapeHtml(submitted && state.submittedAt ? new Date(state.submittedAt).toLocaleString() : new Date().toLocaleString()) + '</p>' +
-          '<p><strong>Next step:</strong> Check this page later for an outcome.</p><div class="actions"><button type="button" class="secondary" data-action="home">Back to home</button></div></section>';
+        return '<section class="card narrow"><p class="eyebrow">Application overview</p><h1 id="screen-title" tabindex="-1">Application status</h1>' +
+          '<span class="status-tag">' + escapeHtml(state.status) + ' · simulated</span><p>This status exists only in this browser. It is not connected to an application service.</p>' +
+          '<ul class="check-list"><li>Application details: ' + (requiredDone() === 4 ? "Complete" : "In progress") + '</li><li>Submission: ' + (state.status === "Submitted" ? "Recorded in this browser" : "Not submitted") + '</li></ul>' +
+          '<div class="actions"><button type="button" class="secondary" data-action="home">Applicant home</button>' +
+          (state.status === "Submitted" ? "" : '<button type="button" data-action="continue">Continue application</button>') + '</div></section>';
       }
-      function signedOutScreen() {
-        return '<section class="card"><p class="eyebrow">Signed out</p><h1 id="screen-title" tabindex="-1">Your saved work is kept</h1><p>Your answers remain on this phone. Close this tab when you are using a shared phone.</p><p>This prototype has no real sign-in service.</p><div class="actions"><button type="button" class="secondary" data-action="home">Return to the application</button></div></section>';
-      }
-      function render(shouldFocus) {
-        screenEl.innerHTML = screenTemplate();
-        var title = document.getElementById("screen-title");
-        if (shouldFocus && title) title.focus();
-        document.title = (title ? title.textContent : "Application") + " · Servora prototype";
-        syncHelpReference();
-        if (state.screen === "email") updateActivationCountdown();
-        if (state.screen === "step1") document.getElementById("county").value = state.details.county;
-      }
-      function syncHelpReference() {
-        document.getElementById("help-reference").textContent = state.reference || "Not available yet";
-      }
-      function updateActivationCountdown() {
-        var output = document.getElementById("activation-countdown");
-        if (!output) return;
-        var seconds = Math.max(0, Math.ceil((state.activationUntil - Date.now()) / 1000));
-        output.textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
-        if (seconds === 0 && state.screen === "email") {
-          clearInterval(activationTimer);
-          changeScreen("expired", true);
+      function render(focusHeading) {
+        var signedIn = state.signedIn;
+        document.getElementById("session-actions").hidden = !signedIn;
+        document.getElementById("signed-in-label").textContent = signedIn ? (state.personal.email || state.email) : "";
+        if (!signedIn) screenEl.innerHTML = signInScreen();
+        else if (state.screen === "submitted") screenEl.innerHTML = confirmationScreen();
+        else if (state.screen === "status") screenEl.innerHTML = statusScreen();
+        else if (state.screen === "application") screenEl.innerHTML = applicationScreen();
+        else screenEl.innerHTML = homeScreen();
+        updateNotices();
+        if (focusHeading) {
+          var heading = document.getElementById("screen-title");
+          if (heading) heading.focus();
         }
       }
-      function startActivationTimer() {
-        clearInterval(activationTimer);
-        updateActivationCountdown();
-        activationTimer = setInterval(updateActivationCountdown, 250);
+      function validEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim()); }
+      function validPhone(phone) {
+        var digits = String(phone || "").replace(/\D/g, "");
+        return digits.length >= 7 && digits.length <= 15 && /^[+()\d\s.-]+$/.test(String(phone || ""));
       }
-      function fakeWait(callback, label, delay) {
-        var active = document.activeElement;
-        if (active && active.tagName === "BUTTON") {
-          active.disabled = true;
-          active.textContent = label;
-        }
-        announce(label);
-        window.setTimeout(callback, delay || 700);
+      function messageFor(group, key) {
+        var val = value(group, key);
+        if (key === "name" && !val.trim()) return "Enter the applicant's name.";
+        if (key === "name" && val.trim().length < 2) return "Enter at least 2 characters.";
+        if (key === "email" && !validEmail(val)) return "Enter an email address in the format name@example.com.";
+        if (key === "phone" && !validPhone(val)) return "Enter a phone number with 7 to 15 digits.";
+        if (key === "county" && !val) return "Choose a county.";
+        if ((key === "institutionType" || key === "fundingType") && !val) return "Choose an option.";
+        if (key === "institutionName" && !val.trim()) return "Enter an institution name.";
+        if (key === "institutionName" && val.trim().length < 2) return "Enter at least 2 characters.";
+        if (key === "admissionNumber" && !val.trim()) return "Enter a fictional admission number.";
+        if (key === "admissionNumber" && val.trim().length < 2) return "Enter at least 2 characters.";
+        if (key === "size" && (!/^\d+$/.test(val) || Number(val) < 1 || Number(val) > 30)) return "Enter a whole number from 1 to 30.";
+        return "";
       }
-      function showError(id, message) {
-        var field = document.getElementById(id);
-        var error = document.getElementById(id + "-error");
-        if (!field || !error) return;
-        field.setAttribute("aria-invalid", "true");
-        var descriptions = (field.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (descriptions.indexOf(id + "-error") === -1) descriptions.push(id + "-error");
-        field.setAttribute("aria-describedby", descriptions.join(" "));
-        error.hidden = false;
+      function showFieldError(group, key, message) {
+        var input = document.getElementById(group + "-" + key);
+        var error = document.getElementById(errorId(group, key));
+        if (!input || !error) return;
+        input.setAttribute("aria-invalid", message ? "true" : "false");
+        if (!message) input.removeAttribute("aria-invalid");
+        error.hidden = !message;
         error.textContent = message;
       }
-      function clearErrors(form) {
-        form.querySelectorAll('[aria-invalid="true"]').forEach(function (field) {
-          field.removeAttribute("aria-invalid");
+      function validateField(group, key) {
+        var message = messageFor(group, key);
+        showFieldError(group, key, message);
+        return !message;
+      }
+      function fieldsForStep(step) {
+        return {
+          1: [["personal", "name"], ["personal", "email"], ["personal", "phone"]],
+          2: [["contact", "county"]],
+          3: [["academic", "institutionType"], ["academic", "fundingType"], ["academic", "institutionName"], ["academic", "admissionNumber"]],
+          4: [["household", "size"]]
+        }[step] || [];
+      }
+      function validateStep(step, focusFirst) {
+        var fields = fieldsForStep(step);
+        var firstInvalid = null;
+        fields.forEach(function (item) {
+          if (!validateField(item[0], item[1]) && !firstInvalid) firstInvalid = item;
         });
-        form.querySelectorAll(".error").forEach(function (error) { error.hidden = true; error.textContent = ""; });
-      }
-      function showFirstError(id) {
-        var field = document.getElementById(id);
-        if (field) { field.focus(); field.scrollIntoView({ block: "center", behavior: "auto" }); }
-        logEvent("validation-error");
-        announce("There is a problem. Check the first field marked in the form.");
-      }
-      function validMobile(value) { return /^(07|01)\d{8}$/.test(value.replace(/\s+/g, "")); }
-      function validateName(value) { return value.trim().length >= 2; }
-      function handleRegister(form) {
-        clearErrors(form);
-        var email = form.elements.email.value.trim();
-        var password = form.elements.password.value;
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("email", "Enter an email address in the format name@example.com."); showFirstError("email"); return; }
-        if (password.length < 8) { showError("password", "Use at least 8 characters."); showFirstError("password"); return; }
-        state.email = email;
-        state.accountCreated = true;
-        state.activationUntil = Date.now() + (state.shortExpiry ? 5000 : 180000);
-        delete state.shortExpiry;
-        saveState();
-        fakeWait(function () { changeScreen("email", true); }, "Creating your account…", 650);
-      }
-      function resendLink() {
-        state.accountCreated = true;
-        state.activationUntil = Date.now() + 180000;
-        saveState();
-        fakeWait(function () { changeScreen("email", true); announce("A new simulated link is ready."); }, "Sending a new link…", 650);
-      }
-      function handleDetails(form) {
-        clearErrors(form);
-        var data = new FormData(form);
-        var name = String(data.get("name") || "");
-        var mobile = String(data.get("mobile") || "").trim();
-        var county = String(data.get("county") || "");
-        var first = "";
-        if (!validateName(name)) { showError("full-name", "Enter your full name."); first = first || "full-name"; }
-        if (!validMobile(mobile)) { showError("mobile", "Enter 10 digits starting with 07 or 01, for example 0712 345 678."); first = first || "mobile"; }
-        if (!county) { showError("county", "Choose a county."); first = first || "county"; }
-        if (first) { showFirstError(first); return; }
-        state.details = { name: name.trim(), mobile: mobile, county: county };
-        markStepDone(1);
-        fakeWait(function () { changeScreen("step2", true); }, "Saving your details…");
-      }
-      function handleFamily(form) {
-        clearErrors(form);
-        var data = new FormData(form);
-        var guardian = String(data.get("guardian") || "");
-        var relationship = String(data.get("relationship") || "");
-        var mobile = String(data.get("mobile") || "").trim();
-        var household = String(data.get("household") || "").trim();
-        var first = "";
-        if (!validateName(guardian)) { showError("guardian", "Enter your parent or guardian's name."); first = first || "guardian"; }
-        if (!relationship) { showError("relationship", "Choose how this person is related to you."); first = first || "relationship"; }
-        if (!validMobile(mobile)) { showError("guardian-mobile", "Enter 10 digits starting with 07 or 01, for example 0712 345 678."); first = first || "guardian-mobile"; }
-        if (household && (!/^\d+$/.test(household) || Number(household) < 1 || Number(household) > 30)) { showError("household", "Enter a number from 1 to 30, or leave this optional field blank."); first = first || "household"; }
-        if (first) { showFirstError(first); return; }
-        state.family = { guardian: guardian.trim(), relationship: relationship, mobile: mobile, household: household };
-        markStepDone(2);
-        fakeWait(function () { changeScreen("step3", true); }, "Saving your family details…");
-      }
-      function formatBytes(size) { return size >= 1048576 ? (size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(size / 1024)) + " KB"; }
-      function uploadFile(key, file) {
-        var errorEl = document.getElementById(key + "-file-error");
-        if (errorEl) { errorEl.hidden = true; errorEl.textContent = ""; }
-        var accepted = /\.(pdf|jpe?g|png)$/i.test(file.name);
-        if (!accepted) {
-          errorEl.textContent = "Choose a PDF, JPG or PNG file.";
-          errorEl.hidden = false;
-          document.getElementById("file-" + key).focus();
-          logEvent("upload-validation-error");
-          return;
+        if (firstInvalid && focusFirst) {
+          var input = document.getElementById(firstInvalid[0] + "-" + firstInvalid[1]);
+          var error = document.getElementById(errorId(firstInvalid[0], firstInvalid[1]));
+          input.focus();
+          announce("There is a problem. " + error.textContent);
         }
-        if (file.size > 2 * 1024 * 1024) {
-          errorEl.textContent = "This file is larger than 2 MB. Choose a smaller file.";
-          errorEl.hidden = false;
-          document.getElementById("file-" + key).focus();
-          logEvent("upload-validation-error");
-          return;
-        }
-        state.documents[key] = { name: file.name, sizeLabel: formatBytes(file.size), failed: false, progress: true };
+        return !firstInvalid;
+      }
+      function firstInvalidStep() {
+        for (var i = 1; i <= 4; i += 1) if (!validateStep(i, false)) return i;
+        return 0;
+      }
+      function goPage(screen, focusHeading) {
+        state.screen = screen;
         saveState();
-        render(false);
-        performUpload(key);
+        render(Boolean(focusHeading));
       }
-      function performUpload(key) {
-        if (uploadBusy) return;
-        uploadBusy = true;
-        window.setTimeout(function () {
-          uploadBusy = false;
-          var shouldFail = (!navigator.onLine || offlineOverride) || (state.failFirstUpload && !state.uploadFailedOnce);
-          if (state.failFirstUpload && !state.uploadFailedOnce) state.uploadFailedOnce = true;
-          state.documents[key].progress = false;
-          state.documents[key].failed = shouldFail;
-          if (shouldFail) {
-            logEvent("upload-failed");
-            announce("The upload did not finish. Your other answers are saved. Choose the file again and retry.");
-          } else {
-            logEvent("upload-complete");
-            announce("The document is ready.");
-          }
-          saveState();
-          render(false);
-        }, 850);
+      function goStep(number) {
+        state.currentStep = Math.min(6, Math.max(1, number));
+        if (state.visited.indexOf(state.currentStep) === -1) state.visited.push(state.currentStep);
+        state.screen = "application";
+        saveState();
+        render(true);
       }
-      function continueFromDocuments() {
-        if (!state.documents.admission || state.documents.admission.failed || state.documents.admission.progress) {
-          var error = document.getElementById("upload-message");
-          error.innerHTML = '<p class="error-notice notice" role="alert">Add a successful admission letter before continuing. Your other answers are saved.</p>';
-          error.focus();
-          logEvent("validation-error");
-          return;
-        }
-        markStepDone(3);
-        changeScreen("step4", true);
+      function startOrContinue() {
+        if (state.status === "Submitted") { goPage("status", true); return; }
+        goStep(requiredDone() === 4 ? 5 : nextIncomplete());
       }
       function submitApplication() {
-        if (!state.consent) {
-          var error = document.getElementById("consent-error");
-          error.hidden = false;
-          error.textContent = "Select the box to confirm before submitting.";
-          document.getElementById("consent").focus();
-          logEvent("validation-error");
+        var first = firstInvalidStep();
+        if (first) {
+          goStep(first);
+          validateStep(first, true);
           return;
         }
-        if (submitBusy) return;
-        submitBusy = true;
-        var button = document.querySelector('[data-action="submit"], [data-action="submit-retry"]');
-        if (button) { button.disabled = true; button.textContent = "Submitting…"; }
-        announce("Submitting your application…");
-        window.setTimeout(function () {
-          submitBusy = false;
-          if ((!navigator.onLine || offlineOverride) || (state.failFirstSubmit && !state.submitFailedOnce)) {
-            if (state.failFirstSubmit && !state.submitFailedOnce) state.submitFailedOnce = true;
-            state.status = "In progress";
-            logEvent("submit-failed");
-            changeScreen("unavailable", true);
-            return;
-          }
-          state.status = "Submitted";
-          state.reference = "SRV-DEMO-0001";
-          state.submittedAt = new Date().toISOString();
-          if (state.doneSteps.indexOf(4) === -1) state.doneSteps.push(4);
-          saveState();
-          logEvent("submit-complete");
-          changeScreen("submitted", true);
-        }, 900);
+        var error = document.getElementById("consent-error");
+        if (!state.consent) {
+          error.hidden = false;
+          error.textContent = "Confirm that you reviewed the fictional answers before submitting.";
+          document.getElementById("consent").focus();
+          return;
+        }
+        error.hidden = true;
+        state.status = "Submitted";
+        state.reference = "SRV-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        state.submittedAt = new Date().toISOString();
+        state.screen = "submitted";
+        saveState("Simulated submission saved in this browser.");
+        render(true);
       }
-      function openTimeoutDialog() {
-        clearTimeout(timeoutTimer);
-        var dialog = document.getElementById("timeout-dialog");
-        var remaining = 60;
-        document.getElementById("timeout-countdown").textContent = String(remaining);
-        if (!dialog.open) dialog.showModal();
-        timeoutTimer = setInterval(function () {
-          remaining -= 1;
-          document.getElementById("timeout-countdown").textContent = String(remaining);
-          if (remaining <= 0) signOut();
-        }, 1000);
-        logEvent("timeout-warning");
-      }
-      document.getElementById("timeout-dialog").addEventListener("cancel", function (event) {
-        event.preventDefault();
-      });
-      function signOut() {
-        clearInterval(timeoutTimer);
-        var dialog = document.getElementById("timeout-dialog");
-        if (dialog.open) dialog.close();
-        changeScreen("signedout", true);
-        logEvent("signed-out");
-      }
-      function resetInactivityTimer() {
-        if (state.screen === "signedout") return;
-        clearTimeout(inactivityTimer);
-        inactivityTimer = setTimeout(openTimeoutDialog, inactivitySeconds * 1000);
-      }
-      function updateOfflineBanner() {
-        document.getElementById("offline-banner").hidden = navigator.onLine && !offlineOverride;
+      function updateBinding(target) {
+        var bind = target.getAttribute("data-bind");
+        if (!bind) return;
+        var path = bind.split(".");
+        if (!state[path[0]]) return;
+        state[path[0]][path[1]] = target.value;
+        if (path[0] === "personal" && path[1] === "email") {
+          state.email = target.value;
+          document.getElementById("signed-in-label").textContent = target.value;
+        }
+        if (target.getAttribute("aria-invalid") === "true") validateField(path[0], path[1]);
+        saveState("Draft saved on this device.");
       }
       function handleAction(action) {
-        if (action === "activate") {
-          if (Date.now() >= state.activationUntil) { changeScreen("expired", true); return; }
-          fakeWait(function () { changeScreen("home", true); }, "Opening your application…", 650);
-        } else if (action === "resend") resendLink();
-        else if (action === "help") document.getElementById("help-dialog").showModal();
-        else if (action === "start") { state.currentStep = 1; changeScreen("step1", true); }
-        else if (action === "continue") changeScreen(stepScreen(Math.min(state.currentStep, 4)), true);
-        else if (action === "status") changeScreen("status", true);
-        else if (action === "steps") { changeScreen("steps", true); }
-        else if (action === "back-home" || action === "home") changeScreen("home", true);
-        else if (action === "back-step") {
-          var current = Number(state.screen.slice(-1));
-          changeScreen(current > 1 ? stepScreen(current - 1) : "home", true);
-        } else if (action === "continue-review") continueFromDocuments();
-        else if (action === "submit" || action === "submit-retry") submitApplication();
-        else if (action === "review") changeScreen("step4", true);
-        else if (action === "sign-out") signOut();
+        if (action === "sign-out") {
+          state.signedIn = false;
+          state.screen = "signin";
+          saveState("Your draft is saved on this device.");
+          render(true);
+        } else if (action === "home") goPage("home", true);
+        else if (action === "continue") startOrContinue();
+        else if (action === "back") {
+          if (state.currentStep === 1) goPage("home", true);
+          else goStep(state.currentStep - 1);
+        } else if (action === "save-exit") goPage("home", true);
+        else if (action === "status") goPage("status", true);
+        else if (action === "submit") submitApplication();
       }
-      screenEl.addEventListener("submit", function (event) {
+
+      document.getElementById("main").addEventListener("submit", function (event) {
         event.preventDefault();
-        if (event.target.id === "register-form") handleRegister(event.target);
-        else if (event.target.id === "details-form") handleDetails(event.target);
-        else if (event.target.id === "family-form") handleFamily(event.target);
-      });
-      screenEl.addEventListener("input", function (event) {
-        var field = event.target;
-        if (!field.name || field.type === "password") return;
-        if (field.form && field.form.id === "register-form" && field.name === "email") {
-          state.email = field.value;
-        } else if (field.form && field.form.id === "details-form") {
-          state.details[field.name] = field.value;
-        } else if (field.form && field.form.id === "family-form") {
-          state.family[field.name] = field.value;
-        } else {
-          return;
+        if (event.target.id === "signin-form") {
+          var email = document.getElementById("signin-email").value.trim();
+          var error = document.getElementById("signin-error");
+          if (!validEmail(email)) {
+            error.hidden = false;
+            error.textContent = "Enter an email address in the format name@example.com.";
+            document.getElementById("signin-email").setAttribute("aria-invalid", "true");
+            document.getElementById("signin-email").focus();
+            return;
+          }
+          error.hidden = true;
+          state.email = email;
+          state.personal.email = email;
+          state.signedIn = true;
+          state.screen = "home";
+          saveState();
+          render(true);
+        } else if (event.target.id === "step-form") {
+          if (state.currentStep <= 4 && !validateStep(state.currentStep, true)) return;
+          goStep(state.currentStep === 6 ? 6 : state.currentStep + 1);
         }
-        saveState();
       });
-      screenEl.addEventListener("change", function (event) {
-        if (event.target.matches("[data-file]") && event.target.files && event.target.files[0]) {
-          uploadFile(event.target.dataset.file, event.target.files[0]);
+      document.getElementById("main").addEventListener("input", function (event) {
+        if (event.target.matches("[data-bind]")) updateBinding(event.target);
+        if (event.target.matches("[data-check]")) {
+          var path = event.target.dataset.check.split(".");
+          state[path[0]][path[1]] = event.target.checked;
+          saveState("Draft saved on this device.");
         }
-        if (event.target.id === "consent") {
+        if (event.target.matches("[data-confirm]")) {
           state.consent = event.target.checked;
           var error = document.getElementById("consent-error");
-          if (error) { error.hidden = true; error.textContent = ""; }
-          saveState();
+          if (error && state.consent) { error.hidden = true; error.textContent = ""; }
+          saveState("Draft saved on this device.");
         }
       });
-      screenEl.addEventListener("click", function (event) {
-        var actionTarget = event.target.closest("[data-action]");
-        if (actionTarget) { event.preventDefault(); handleAction(actionTarget.dataset.action); return; }
-        var stepTarget = event.target.closest("[data-step]");
-        if (stepTarget) {
-          event.preventDefault();
-          var number = Number(stepTarget.dataset.step);
-          if (number > 0 && state.doneSteps.indexOf(number) !== -1) changeScreen(stepScreen(number), true);
-          return;
+      document.getElementById("main").addEventListener("change", function (event) {
+        if (event.target.matches("[data-bind]")) updateBinding(event.target);
+        if (event.target.matches("[data-check], [data-confirm]")) event.target.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      document.getElementById("main").addEventListener("focusout", function (event) {
+        var bind = event.target.getAttribute("data-bind");
+        if (bind) {
+          var path = bind.split(".");
+          validateField(path[0], path[1]);
         }
-        var retry = event.target.closest("[data-retry-upload]");
-        if (retry && state.documents[retry.dataset.retryUpload]) {
-          var key = retry.dataset.retryUpload;
-          var fileInput = document.getElementById("file-" + key);
-          if (fileInput && fileInput.files && fileInput.files[0]) uploadFile(key, fileInput.files[0]);
-          else {
-            state.documents[key].failed = false;
-            state.documents[key].progress = true;
-            saveState();
-            render(false);
-            performUpload(key);
-          }
-        }
+      });
+      document.addEventListener("click", function (event) {
+        var action = event.target.closest("[data-action]");
+        if (action) { event.preventDefault(); handleAction(action.dataset.action); return; }
+        var step = event.target.closest("[data-step]");
+        if (step) { event.preventDefault(); goStep(Number(step.dataset.step)); }
       });
       document.getElementById("open-help").addEventListener("click", function () { document.getElementById("help-dialog").showModal(); });
       document.getElementById("close-help").addEventListener("click", function () { document.getElementById("help-dialog").close(); document.getElementById("open-help").focus(); });
-      document.getElementById("stay-signed-in").addEventListener("click", function () {
-        clearInterval(timeoutTimer);
-        document.getElementById("timeout-dialog").close();
-        resetInactivityTimer();
-        announce("You are still signed in. Your work remains saved.");
+      document.getElementById("check-connection").addEventListener("click", function () {
+        var result = document.getElementById("connection-result");
+        result.textContent = navigator.onLine
+          ? "A connection is available. This prototype will still keep your answers in this browser."
+          : "No connection detected. Continue editing; no network request was made.";
+        announce(result.textContent);
       });
-      document.getElementById("sign-out-timeout").addEventListener("click", signOut);
-      document.getElementById("retry-connection").addEventListener("click", function () {
-        offlineOverride = false;
-        updateOfflineBanner();
-        announce(navigator.onLine ? "Connection is available." : "This phone still appears to be offline.");
+      window.addEventListener("online", function () {
+        updateNotices();
+        announce("A connection is available. Nothing was sent by this prototype.");
       });
-      document.querySelector(".test-panel").addEventListener("click", function (event) {
-        var button = event.target.closest("[data-test]");
-        if (!button) return;
-        var test = button.dataset.test;
-        if (test === "expire") {
-          state.shortExpiry = true;
-          if (state.screen === "email") state.activationUntil = Date.now() + 5000;
-          saveState();
-          if (state.screen === "email") startActivationTimer();
-          sayTest("Activation link will expire in about 5 seconds.");
-        } else if (test === "upload-fail") {
-          state.failFirstUpload = true; saveState(); sayTest("The next first upload will fail once.");
-        } else if (test === "submit-fail") {
-          state.failFirstSubmit = true; saveState(); sayTest("The next first submission will fail once.");
-        } else if (test === "offline") {
-          offlineOverride = !offlineOverride; updateOfflineBanner();
-          sayTest(offlineOverride ? "Offline simulation is on." : "Offline simulation is off.");
-          logEvent(offlineOverride ? "offline-on" : "offline-off");
-        } else if (test === "timeout") openTimeoutDialog();
-        else if (test === "restart") {
-          try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Memory-only restart still works. */ }
-          state = clone(defaults); offlineOverride = false; eventLog = []; startedAt = Date.now();
-          document.getElementById("event-count").textContent = "0";
-          updateOfflineBanner(); clearInterval(activationTimer); changeScreen("register", true);
-          sayTest("Saved prototype state was cleared.");
-        } else if (test === "download") downloadLog();
-      });
-      function sayTest(message) {
-        document.getElementById("test-announcement").textContent = message;
-        announce(message);
-      }
-      function downloadLog() {
-        var payload = {
-          prototype: "Servora HEF fictional prototype",
-          startedAt: new Date(startedAt).toISOString(),
-          durationSeconds: Math.floor((Date.now() - startedAt) / 1000),
-          events: eventLog
-        };
-        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        var url = URL.createObjectURL(blob);
-        var link = document.createElement("a");
-        link.href = url; link.download = "servora-prototype-test-log.json";
-        document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
-      }
-      function updateTaskTimer() {
-        var seconds = Math.floor((Date.now() - startedAt) / 1000);
-        document.getElementById("task-timer").textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
-      }
-      window.addEventListener("online", updateOfflineBanner);
-      window.addEventListener("offline", updateOfflineBanner);
-      ["pointerdown", "keydown", "touchstart"].forEach(function (type) { document.addEventListener(type, resetInactivityTimer, { passive: true }); });
-      document.addEventListener("visibilitychange", function () { if (!document.hidden) resetInactivityTimer(); });
-      updateOfflineBanner();
+      window.addEventListener("offline", updateNotices);
+      if (state.status === "Submitted") state.screen = "status";
+      else state.screen = state.signedIn ? "home" : "signin";
       render(false);
-      logEvent("screen");
-      setInterval(updateTaskTimer, 1000);
-      resetInactivityTimer();
-      if (inMemoryOnly) announce("Your browser cannot save this work. It will stay available only until this tab closes.");
+      if (memoryOnly) announce("This browser cannot save your draft. Your answers will stay available only until this tab closes.");
     }());
   </script>
 </body>
