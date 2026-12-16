@@ -18,7 +18,7 @@ Sign-in, draft saving, submission, application reference, review, and status are
 
 ## Assumptions to validate
 
-The six-section structure, institution and funding choices, household fields, county list, help language, and preparation checklist are illustrative—not official requirements or eligibility advice. Confirm all fields, options, documents, privacy practices, and next steps with the responsible service before using them in a real product. Servora is neutral concept branding and is not affiliated with HELB or the Government of Kenya.
+The six-section structure, institution choices, “Loan / Scholarship / Both / Not sure” funding options, household fields, county list, help language, and preparation checklist are illustrative—not official requirements or eligibility advice. Confirm all fields, options, documents, privacy practices, and next steps with the responsible service before using them in a real product. Servora is neutral concept branding and is not affiliated with HELB or the Government of Kenya.
 
 ## Manual flow and accessibility checklist
 

@@ -320,7 +320,7 @@
           field("contact", "preferred", "Preferred way to contact you", { select: ["Email", "Phone call", "Text message"], hint: "This preference is illustrative; no message will be sent." });
         if (step === 3) return '<p>Share the details of the institution you plan to attend.</p>' +
           field("academic", "institutionType", "Type of institution", { required: true, select: ["University", "TVET college", "Other institution"] }) +
-          field("academic", "fundingType", "Funding type", { required: true, select: ["Government-sponsored", "Self-sponsored", "Not sure yet"], hint: "Confirm the available categories against current official guidance." }) +
+          field("academic", "fundingType", "Funding you are applying for", { required: true, select: ["Loan", "Scholarship", "Both", "Not sure"], hint: "Choose the kind of support you are seeking. This prototype does not assess eligibility or submit a funding request; confirm available options with the responsible service." }) +
           field("academic", "institutionName", "Institution name", { required: true, autocomplete: "organization" }) +
           field("academic", "admissionNumber", "Admission number", { required: true, hint: "Use a fictional example. Do not enter a real identifier." });
         if (step === 4) return '<p>These optional context details help show how a real application might be organised. Use fictional answers.</p>' +
@@ -347,7 +347,7 @@
         return '<p>Check your answers. You can edit any section before submitting.</p>' +
           reviewGroup("Your details", "personal", [["Full name", "name"], ["Email address", "email"], ["Mobile number", "phone"]], 1) +
           reviewGroup("Contact", "contact", [["County", "county"], ["Preferred contact", "preferred"]], 2) +
-          reviewGroup("Academic details", "academic", [["Type of institution", "institutionType"], ["Funding type", "fundingType"], ["Institution name", "institutionName"], ["Admission number", "admissionNumber"]], 3) +
+          reviewGroup("Academic details", "academic", [["Type of institution", "institutionType"], ["Funding you are applying for", "fundingType"], ["Institution name", "institutionName"], ["Admission number", "admissionNumber"]], 3) +
           reviewGroup("Household", "household", [["Household size", "size"], ["Caregiver relationship", "caregiverRelation"]], 4) +
           '<div class="field"><div class="inline-check"><input id="consent" type="checkbox" data-confirm' + (state.consent ? " checked" : "") + '><label for="consent">I have reviewed these fictional answers and want to submit this simulated application.</label></div><p class="error" id="consent-error" hidden></p></div>' +
           '<div id="submit-error" class="notice error-notice" role="alert" hidden></div><p class="muted">Selecting submit will only create a local confirmation in this browser. No application is sent.</p>';
