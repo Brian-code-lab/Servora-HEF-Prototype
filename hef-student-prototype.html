@@ -206,7 +206,7 @@
         currentStep: 1, doneSteps: [], details: { name: "", mobile: "", county: "" },
         family: { guardian: "", relationship: "", mobile: "", household: "" },
         documents: { admission: null, guardianId: null }, status: "Not started",
-        reference: "", submittedAt: "", consent: false, failFirstUpload: false,
+        reference: "", submittedAt: "", consent: false, returnToReview: false, failFirstUpload: false,
         failFirstSubmit: false, uploadFailedOnce: false, submitFailedOnce: false
       };
       var state = loadState();
@@ -516,7 +516,9 @@
         if (first) { showFirstError(first); return; }
         state.details = { name: name.trim(), mobile: mobile, county: county };
         markStepDone(1);
-        fakeWait(function () { changeScreen("step2", true); }, "Saving your details…");
+        var destination = state.returnToReview ? "step4" : "step2";
+        state.returnToReview = false;
+        fakeWait(function () { changeScreen(destination, true); }, "Saving your details…");
       }
       function handleFamily(form) {
         clearErrors(form);
@@ -533,7 +535,9 @@
         if (first) { showFirstError(first); return; }
         state.family = { guardian: guardian.trim(), relationship: relationship, mobile: mobile, household: household };
         markStepDone(2);
-        fakeWait(function () { changeScreen("step3", true); }, "Saving your family details…");
+        var destination = state.returnToReview ? "step4" : "step3";
+        state.returnToReview = false;
+        fakeWait(function () { changeScreen(destination, true); }, "Saving your family details…");
       }
       function formatBytes(size) { return size >= 1048576 ? (size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(size / 1024)) + " KB"; }
       function uploadFile(key, file) {
@@ -710,7 +714,10 @@
         if (stepTarget) {
           event.preventDefault();
           var number = Number(stepTarget.dataset.step);
-          if (number > 0 && state.doneSteps.indexOf(number) !== -1) changeScreen(stepScreen(number), true);
+          if (number > 0 && (state.doneSteps.indexOf(number) !== -1 || number === state.currentStep)) {
+            if (event.target.closest(".review-row")) state.returnToReview = true;
+            changeScreen(stepScreen(number), true);
+          }
           return;
         }
         var retry = event.target.closest("[data-retry-upload]");
